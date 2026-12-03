@@ -124,9 +124,13 @@ struct AlbumDetailView: View {
                             .font(.subheadline)
                             .foregroundStyle(.white.opacity(0.8))
                     }
-                    Text("\((album.songs ?? []).count) song\((album.songs ?? []).count == 1 ? "" : "s")")
-                        .font(.caption)
-                        .foregroundStyle(.white.opacity(0.6))
+                    // Song count lives in the footer under the list, so
+                    // this line shows the genre most of the songs share.
+                    if let genre = Song.predominantGenre(in: album.songs ?? []) {
+                        Text(genre)
+                            .font(.caption)
+                            .foregroundStyle(.white.opacity(0.6))
+                    }
                 }
                 .padding(.horizontal)
 

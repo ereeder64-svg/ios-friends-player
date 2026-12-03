@@ -131,4 +131,19 @@ final class Song {
         // by earlier scans, so they display correctly without a rescan.
         normalizedGenre(song.genre) ?? "Unknown Genre"
     }
+
+    /// The genre most of `songs` share, ignoring untagged ones. Ties go to
+    /// the alphabetically first name so the result doesn't flip between
+    /// renders. nil when no song has a genre.
+    static func predominantGenre(in songs: [Song]) -> String? {
+        var counts: [String: Int] = [:]
+        for song in songs {
+            if let genre = normalizedGenre(song.genre) {
+                counts[genre, default: 0] += 1
+            }
+        }
+        return counts.max { a, b in
+            a.value != b.value ? a.value < b.value : a.key > b.key
+        }?.key
+    }
 }
