@@ -130,7 +130,7 @@ final class FavoritesSharingService {
     /// records pick up the new name too, not just future ones.
     func updateOwnerName(_ name: String, context: ModelContext) async {
         let trimmed = name.trimmingCharacters(in: .whitespaces)
-        ownerDisplayName = trimmed.isEmpty ? "Family" : trimmed
+        ownerDisplayName = trimmed.isEmpty ? "Friends" : trimmed
         guard isSharingEnabled else { return }
         await pushAllFavorites(context: context)
     }
@@ -180,7 +180,7 @@ final class FavoritesSharingService {
         record["songTitle"] = song.title as CKRecordValue
         record["albumTitle"] = (song.album?.title ?? "") as CKRecordValue
         record["personaName"] = (song.album?.persona?.name ?? "") as CKRecordValue
-        record["ownerName"] = (ownerDisplayName.isEmpty ? "Family" : ownerDisplayName) as CKRecordValue
+        record["ownerName"] = (ownerDisplayName.isEmpty ? "Friends" : ownerDisplayName) as CKRecordValue
         record["favoritedAt"] = Date() as CKRecordValue
     }
 
@@ -215,7 +215,7 @@ final class FavoritesSharingService {
                 let records = try await fetchFavoriteRecords(in: zone.zoneID, database: container.sharedCloudDatabase)
                 for record in records {
                     let stableID = record.recordID.recordName
-                    let ownerName = record["ownerName"] as? String ?? "Family"
+                    let ownerName = record["ownerName"] as? String ?? "Friends"
                     if var existing = merged[stableID] {
                         if !existing.owners.contains(ownerName) {
                             existing.owners.append(ownerName)

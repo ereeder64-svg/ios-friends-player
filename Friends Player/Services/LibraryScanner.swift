@@ -45,7 +45,12 @@ final class LibraryScanner {
 
     weak var downloadManager: DownloadManager?
 
-    private let publicShareName = "Public Share"
+    // The one share whose album folders are named "Persona - Album" and
+    // get split into a persona and an album title (Family Player's
+    // equivalent is "Public Share"). Without this match the whole folder
+    // name became the album title, which is what sorted Albums
+    // differently from Family Player.
+    private let publicShareName = "Friends Share"
     private let defaultPersona = "Eric Reeder"
 
     func scan(coordinator: ShareAccessCoordinator, context: ModelContext) async {
@@ -491,6 +496,12 @@ final class LibraryScanner {
         if let existing = try? context.fetch(albumDescriptor).first {
             if existing.title != albumTitle {
                 existing.title = albumTitle
+            }
+            // Persona is derived from the folder name too, so keep it in
+            // step -- otherwise an album created before the naming rule
+            // for its share was right stays under the wrong persona.
+            if existing.persona?.name != personaName {
+                existing.persona = fetchOrCreatePersona(name: personaName, context: context)
             }
             return existing
         }

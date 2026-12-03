@@ -16,7 +16,7 @@ struct FavoritesTabView: View {
 
 private enum FavoritesScope: String, CaseIterable {
     case mine = "Mine"
-    case family = "Family"
+    case family = "Friends"
 }
 
 struct FavoritesTabContent: View {
@@ -158,12 +158,12 @@ struct FavoritesTabContent: View {
     private var familyContent: some View {
         if favoritesSharing.familyFavorites.isEmpty {
             ContentUnavailableView(
-                favoritesSharing.isSharingEnabled ? "No Family Favorites Yet" : "Favorites Sharing Is Off",
+                favoritesSharing.isSharingEnabled ? "No Friends Favorites Yet" : "Favorites Sharing Is Off",
                 systemImage: "person.2",
                 description: Text(
                     favoritesSharing.isSharingEnabled
-                        ? "Once family members share their favorites too, they'll show up here."
-                        : "Turn on sharing from the gear icon above to see and share family favorites."
+                        ? "Once other friends share their favorites too, they'll show up here."
+                        : "Turn on sharing from the gear icon above to see and share your friends' favorites."
                 )
             )
             .padding(.top, 40)
@@ -325,7 +325,7 @@ struct FavoritesSharingSettingsView: View {
                     }
                 }
             } footer: {
-                Text("Shares your favorited songs, read-only, with the rest of the family. Turning this off immediately revokes their access.")
+                Text("Shares your favorited songs, read-only, with the rest of your friends. Turning this off immediately revokes their access.")
             }
 
             Section {
@@ -343,7 +343,7 @@ struct FavoritesSharingSettingsView: View {
             } header: {
                 Text("Your Name")
             } footer: {
-                Text("Shown to family members next to the songs you've favorited.")
+                Text("Shown to your friends next to the songs you've favorited.")
             }
 
             if favoritesSharing.isSharingEnabled, let shareURL {
@@ -366,7 +366,7 @@ struct FavoritesSharingSettingsView: View {
                 }
             }
         }
-        .navigationTitle("Family Favorites")
+        .navigationTitle("Friends Favorites")
         .disabled(isWorking)
         .alert("Stop Sharing Favorites?", isPresented: $showDisableConfirm) {
             Button("Stop Sharing", role: .destructive) {
@@ -374,7 +374,7 @@ struct FavoritesSharingSettingsView: View {
             }
             Button("Cancel", role: .cancel) { }
         } message: {
-            Text("The rest of the family will immediately lose access to your favorites list.")
+            Text("Your friends will immediately lose access to your favorites list.")
         }
         .task {
             displayName = favoritesSharing.ownerDisplayName
@@ -395,7 +395,7 @@ struct FavoritesSharingSettingsView: View {
         defer { isWorking = false }
         let name = displayName.trimmingCharacters(in: .whitespaces)
         shareURL = await favoritesSharing.enableSharing(
-            displayName: name.isEmpty ? "Family" : name,
+            displayName: name.isEmpty ? "Friends" : name,
             context: modelContext
         )
     }
