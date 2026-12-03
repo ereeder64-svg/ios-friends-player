@@ -9,13 +9,13 @@ import SwiftData
 struct LibraryTabView: View {
     // Passed down from MainTabView so this stack's own push state can stay
     // in sync with the shared cross-orientation section selection: tapping
-    // Personas/Albums/Songs/Genres pushes here AND records that choice in
+    // Personas/Albums/Songs/Genres/Downloads pushes here AND records that choice in
     // sectionState (so rotating to landscape lands on the same section),
-    // and rotating in FROM landscape with one of those four selected
+    // and rotating in FROM landscape with one of those five selected
     // pushes straight to it here too.
     let sectionState: SidebarDrawerState
 
-    // Only these four are ever pushed onto Library's own stack -- Library
+    // Only these five are ever pushed onto Library's own stack -- Library
     // itself, and every non-Library-nested item (New/Playlists/Favorites/
     // Downloads), are handled by MainTabView's own tab selection instead.
     private var path: Binding<[SidebarItem]> {
@@ -42,6 +42,7 @@ struct LibraryTabView: View {
                     case .albums: AllAlbumsView()
                     case .songs: AllSongsView()
                     case .genres: GenresListView()
+                    case .downloads: DownloadsTabContent()
                     default: EmptyView()
                     }
                 }
@@ -100,6 +101,9 @@ struct LibraryTabContent: View {
                     }
                     NavigationLink(value: SidebarItem.genres) {
                         Label("Genres (\(genreCount))", systemImage: "guitars")
+                    }
+                    NavigationLink(value: SidebarItem.downloads) {
+                        Label("Downloads", systemImage: "arrow.down.circle")
                     }
                 }
 

@@ -127,9 +127,6 @@ struct MainTabView: View {
             Tab("Favorites", systemImage: "heart.fill", value: SidebarItem.favorites) {
                 FavoritesTabView()
             }
-            Tab("Downloads", systemImage: "arrow.down.circle", value: SidebarItem.downloads) {
-                DownloadsTabView()
-            }
             // The .search role gives it the detached, circular search
             // button at the trailing end of the tab bar, which stays next
             // to the mini player when the bar minimizes (like Music).
@@ -145,12 +142,12 @@ struct MainTabView: View {
         }
     }
 
-    // Personas/Albums/Songs/Genres don't have their own tab here -- they
+    // Personas/Albums/Songs/Genres/Downloads don't have their own tab here -- they
     // only exist one level deep, pushed inside the Library tab (see
-    // LibraryTabView) -- so the shared selection maps all four (plus
+    // LibraryTabView) -- so the shared selection maps all five (plus
     // Library itself, plus "nothing chosen yet") onto the Library tab.
     // LibraryTabView is what actually pushes to the right one of those
-    // four once sectionState.selection names one of them.
+    // five once sectionState.selection names one of them.
     private var activeTabBinding: Binding<SidebarItem> {
         Binding(
             get: {
