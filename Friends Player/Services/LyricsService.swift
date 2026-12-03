@@ -85,7 +85,12 @@ enum LyricsService {
 
     private static func cacheDirectory() -> URL? {
         guard let docs = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first else { return nil }
-        return docs.appendingPathComponent("LyricsCache", isDirectory: true)
+        // v2: lyrics re-published without Suno production notes (Dec 2026) — drop the old cache once.
+        let legacy = docs.appendingPathComponent("LyricsCache", isDirectory: true)
+        if FileManager.default.fileExists(atPath: legacy.path) {
+            try? FileManager.default.removeItem(at: legacy)
+        }
+        return docs.appendingPathComponent("LyricsCache-v2", isDirectory: true)
     }
 
     static func clearCache(for stableID: String) {
