@@ -35,7 +35,7 @@ enum SidebarItem: String, Identifiable, CaseIterable, Hashable {
 
     var id: String { rawValue }
 
-    // On iPhone/portrait's tab bar these five don't get their own tab --
+    // On iPhone/portrait's tab bar these four don't get their own tab --
     // they only exist one level deep, pushed inside the Library tab.
     // Landscape's flat sidebar treats them (and Library itself) as equal
     // top-level items. This is the mapping used to reconcile the two
@@ -43,7 +43,7 @@ enum SidebarItem: String, Identifiable, CaseIterable, Hashable {
     // tab-bar destination (see MainTabView.activeTabBinding) or decide
     // whether Library's own NavigationStack should have something pushed
     // (see LibraryTabView).
-    static let nestedUnderLibraryTab: Set<SidebarItem> = [.search, .personas, .albums, .songs, .genres]
+    static let nestedUnderLibraryTab: Set<SidebarItem> = [.personas, .albums, .songs, .genres]
 
     var title: String {
         switch self {

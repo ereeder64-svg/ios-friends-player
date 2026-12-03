@@ -9,7 +9,7 @@ import SwiftData
 struct LibraryTabView: View {
     // Passed down from MainTabView so this stack's own push state can stay
     // in sync with the shared cross-orientation section selection: tapping
-    // Search/Personas/Albums/Songs pushes here AND records that choice in
+    // Personas/Albums/Songs/Genres pushes here AND records that choice in
     // sectionState (so rotating to landscape lands on the same section),
     // and rotating in FROM landscape with one of those four selected
     // pushes straight to it here too.
@@ -38,7 +38,6 @@ struct LibraryTabView: View {
             LibraryTabContent()
                 .navigationDestination(for: SidebarItem.self) { item in
                     switch item {
-                    case .search: SearchTabView()
                     case .personas: PersonasListView()
                     case .albums: AllAlbumsView()
                     case .songs: AllSongsView()
@@ -90,9 +89,6 @@ struct LibraryTabContent: View {
             }
 
                 Section("Browse") {
-                    NavigationLink(value: SidebarItem.search) {
-                        Label("Search", systemImage: "magnifyingglass")
-                    }
                     NavigationLink(value: SidebarItem.personas) {
                         Label("Personas (\(personas.count))", systemImage: "person.2")
                     }

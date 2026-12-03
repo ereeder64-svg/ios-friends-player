@@ -130,6 +130,14 @@ struct MainTabView: View {
             Tab("Downloads", systemImage: "arrow.down.circle", value: SidebarItem.downloads) {
                 DownloadsTabView()
             }
+            // The .search role gives it the detached, circular search
+            // button at the trailing end of the tab bar, which stays next
+            // to the mini player when the bar minimizes (like Music).
+            Tab(value: SidebarItem.search, role: .search) {
+                NavigationStack {
+                    SearchTabView()
+                }
+            }
         }
         .tabBarMinimizeBehavior(.onScrollDown)
         .tabViewBottomAccessory(isEnabled: engine.currentSong != nil) {
@@ -137,7 +145,7 @@ struct MainTabView: View {
         }
     }
 
-    // Search/Personas/Albums/Songs don't have their own tab here -- they
+    // Personas/Albums/Songs/Genres don't have their own tab here -- they
     // only exist one level deep, pushed inside the Library tab (see
     // LibraryTabView) -- so the shared selection maps all four (plus
     // Library itself, plus "nothing chosen yet") onto the Library tab.

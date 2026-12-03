@@ -53,10 +53,7 @@ struct SongListRow: View {
                 Task { await engine.play(song: song, in: scope) }
             } label: {
                 HStack(spacing: 10) {
-                    Image(systemName: "heart.fill")
-                        .font(.system(size: 9))
-                        .foregroundStyle(song.isFavorite ? Color.red : Color.clear)
-                        .frame(width: 6)
+                    leadingIndicator
                     AlbumArtworkView(
                         cachePath: song.album?.artworkCachePath,
                         title: song.album?.title ?? song.displayTitle,
@@ -102,6 +99,31 @@ struct SongListRow: View {
 
             SongActionsMenu(song: song, fromPlaylist: fromPlaylist, style: style)
         }
+    }
+
+    private var isCurrentSong: Bool {
+        engine.currentSong?.stableID == song.stableID
+    }
+
+    // Apple Music-style now-playing marker: an animated blue waveform on
+    // whichever row is the current song (frozen while paused), in place of
+    // the favorite dot. Every row reserves the same width so artwork stays
+    // aligned whether or not a row is playing.
+    @ViewBuilder
+    private var leadingIndicator: some View {
+        ZStack {
+            if isCurrentSong {
+                Image(systemName: "waveform")
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundStyle(Color.accentColor)
+                    .symbolEffect(.variableColor.iterative.dimInactiveLayers, options: .repeating, isActive: engine.isPlaying)
+            } else {
+                Image(systemName: "heart.fill")
+                    .font(.system(size: 9))
+                    .foregroundStyle(song.isFavorite ? Color.red : Color.clear)
+            }
+        }
+        .frame(width: 16)
     }
 
     // iPhone (and any compact-width context) keeps the original stacked
