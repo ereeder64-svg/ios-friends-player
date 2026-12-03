@@ -4,3 +4,4 @@ DerivedData/
 *.xcappdata
 *.xccheckout
 *.xcscmblueprint
+*.pbxproj.bak*
