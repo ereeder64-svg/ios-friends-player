@@ -25,6 +25,10 @@ final class Song {
     var hasLyrics: Bool = false
     var duration: Double = 0
     var metadataLoaded: Bool = false
+    // Modification date of the share file when its tags were last read.
+    // If the file changes (retitled, re-tagged, re-exported) the scanner
+    // re-reads its metadata instead of keeping the old synced values.
+    var metadataFileDate: Date?
     var dateAddedToLibrary: Date = Date()
     // Read from the MP3's ID3 genre (TCON) tag at scan time -- see
     // LibraryScanner.readMetadata. nil/blank means the file just isn't
