@@ -76,6 +76,16 @@ final class DownloadManager {
             return
         }
         scheduledStableIDs.remove(song.stableID)
+
+        // A song that was never downloaded from iCloud couldn't have its
+        // genre tag read during the scan; now that a real copy is on this
+        // device, read it from there (it then syncs to the other devices).
+        if song.genre == nil,
+           let genre = await LibraryScanner.readGenre(at: destURL) {
+            song.genre = genre
+            try? song.modelContext?.save()
+        }
+
         // downloadCachePath/downloadedAt/downloadSizeBytes are computed from
         // this file's on-disk presence (see Song.swift) -- nothing to set,
         // but bump the observable set so SwiftUI actually notices.

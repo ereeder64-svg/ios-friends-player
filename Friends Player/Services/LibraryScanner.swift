@@ -405,10 +405,41 @@ final class LibraryScanner {
         // tag keeps re-reading its metadata each scan, which is harmless
         // and doubles as picking up a genre the moment one gets added to
         // the file externally.
-        let shouldReadMetadata = Self.isLocallyAvailable(url: url)
-            && (!(existing?.metadataLoaded ?? false) || existing?.genre == nil)
+        // Re-read tags whenever the share file's modification date differs
+        // from the one recorded at the last read. Song records sync through
+        // CloudKit, so without this a retitled/re-tagged file kept its old
+        // title forever -- even after deleting and reinstalling the app.
+        let fileDate = (try? url.resourceValues(forKeys: [.contentModificationDateKey]))?.contentModificationDate
+        let fileChanged = fileDate != nil && existing?.metadataFileDate != fileDate
 
-        let metadata = shouldReadMetadata ? await readMetadata(at: url) : nil
+        // Read from the share file when it's downloaded; otherwise from this
+        // device's own downloaded copy, as long as that copy is at least as
+        // new as the share file.
+        var metadataURL: URL?
+        if Self.isLocallyAvailable(url: url) {
+            metadataURL = url
+        } else if let path = existing?.downloadCachePath,
+                  FileManager.default.fileExists(atPath: path) {
+            let cacheURL = URL(fileURLWithPath: path)
+            let cacheDate = (try? cacheURL.resourceValues(forKeys: [.contentModificationDateKey]))?.contentModificationDate
+            if fileDate == nil || (cacheDate ?? .distantPast) >= fileDate! {
+                metadataURL = cacheURL
+            }
+        }
+
+        let shouldReadMetadata = metadataURL != nil
+            && (!(existing?.metadataLoaded ?? false) || existing?.genre == nil || fileChanged)
+
+        let metadata = shouldReadMetadata ? await readMetadata(at: metadataURL!) : nil
+
+        // The share's file may be an undownloaded iCloud placeholder, but
+        // if this device has its own downloaded copy the tags can still be
+        // read from that.
+        var genreFromDownload: String?
+        if metadata == nil, existing?.genre == nil,
+           let path = existing?.downloadCachePath {
+            genreFromDownload = await Self.readGenre(at: URL(fileURLWithPath: path))
+        }
         let estimatedDuration = metadata == nil ? Self.estimatedDuration(at: url) : 0
 
         if let song = existing {
@@ -427,12 +458,16 @@ final class LibraryScanner {
                     song.genre = genre
                 }
                 song.metadataLoaded = true
+                song.metadataFileDate = fileDate
             } else if !song.metadataLoaded {
                 song.title = filenameTitle
                 song.trackNumber = filenameTrack
                 if song.duration <= 0, estimatedDuration > 0 {
                     song.duration = estimatedDuration
                 }
+            }
+            if song.genre == nil, let genreFromDownload {
+                song.genre = genreFromDownload
             }
         } else {
             let song = Song(
@@ -447,6 +482,7 @@ final class LibraryScanner {
                 genre: normalizedGenre(metadata?.genre)
             )
             song.metadataLoaded = (metadata != nil)
+            if metadata != nil { song.metadataFileDate = fileDate }
             context.insert(song)
         }
 
@@ -569,23 +605,7 @@ final class LibraryScanner {
                 let hasLyrics = id3Items.contains { item in
                     item.identifier == .id3MetadataUnsynchronizedLyric
                 }
-                // ID3v2 TCON first, then fall back to any other tag format on
-                // the file (common "type" key, iTunes genre, ID3v1) so files
-                // without an ID3v2 genre frame aren't left as Unknown Genre.
-                var genre = normalizedGenre(await stringValue(id3Items, identifier: .id3MetadataContentType))
-                if genre == nil {
-                    genre = normalizedGenre(await stringValue(commonItems, key: .commonKeyType))
-                }
-                if genre == nil, let allItems = try? await asset.load(.metadata) {
-                    for identifier in [AVMetadataIdentifier.id3MetadataContentType,
-                                       .iTunesMetadataUserGenre,
-                                       .iTunesMetadataPredefinedGenre] {
-                        if let found = normalizedGenre(await stringValue(allItems, identifier: identifier)) {
-                            genre = found
-                            break
-                        }
-                    }
-                }
+                let genre = await Self.extractGenre(from: asset, id3Items: id3Items, commonItems: commonItems)
 
                 return SongMetadata(
                     title: title,
@@ -599,6 +619,41 @@ final class LibraryScanner {
                 return nil
             }
         }.value
+    }
+
+    // ID3v2 TCON first, then fall back to any other tag format on the file
+    // (common "type" key, iTunes genre, ID3v1) so files without an ID3v2
+    // genre frame aren't left as Unknown Genre.
+    nonisolated private static func extractGenre(
+        from asset: AVURLAsset,
+        id3Items: [AVMetadataItem],
+        commonItems: [AVMetadataItem]
+    ) async -> String? {
+        var genre = normalizedGenre(await stringValue(id3Items, identifier: .id3MetadataContentType))
+        if genre == nil {
+            genre = normalizedGenre(await stringValue(commonItems, key: .commonKeyType))
+        }
+        if genre == nil, let allItems = try? await asset.load(.metadata) {
+            for identifier in [AVMetadataIdentifier.id3MetadataContentType,
+                               .iTunesMetadataUserGenre,
+                               .iTunesMetadataPredefinedGenre] {
+                if let found = normalizedGenre(await stringValue(allItems, identifier: identifier)) {
+                    genre = found
+                    break
+                }
+            }
+        }
+        return genre
+    }
+
+    /// Genre of a file already on this device -- used for the app's own
+    /// downloaded copy, since the share's original can be an undownloaded
+    /// iCloud placeholder whose tags can't be read.
+    nonisolated static func readGenre(at url: URL) async -> String? {
+        let asset = AVURLAsset(url: url)
+        let commonItems = (try? await asset.load(.commonMetadata)) ?? []
+        let id3Items = (try? await asset.loadMetadata(for: .id3Metadata)) ?? []
+        return await extractGenre(from: asset, id3Items: id3Items, commonItems: commonItems)
     }
 
     // MARK: - iCloud materialization
