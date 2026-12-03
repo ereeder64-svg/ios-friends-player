@@ -9,7 +9,7 @@ import CoreData
 import OSLog
 
 private let deepLinkLog = Logger(subsystem: "com.luxrecta.Friends-Player", category: "DeepLink")
-nonisolated(unsafe) private let cloudKitSyncLog = Logger(subsystem: "com.luxrecta.Friends-Player", category: "CloudKitSync")
+nonisolated private let cloudKitSyncLog = Logger(subsystem: "com.luxrecta.Friends-Player", category: "CloudKitSync")
 
 struct RootView: View {
     @Environment(\.modelContext) private var modelContext

@@ -862,7 +862,7 @@ private func stringValue(_ items: [AVMetadataItem], identifier: AVMetadataIdenti
 /// ID3v1 genre table. ID3v2 TCON frames often store the genre as a numeric
 /// reference -- "17", "(17)", or "(17)Rock" -- instead of the name, which
 /// used to show up in the Genres list as literal "17" / "(17)" buckets.
-private let id3v1Genres: [String] = [
+nonisolated private let id3v1Genres: [String] = [
         "Blues",
         "Classic Rock",
         "Country",
@@ -994,7 +994,7 @@ private let id3v1Genres: [String] = [
 /// Turns a raw genre tag into a display name: resolves numeric ID3v1
 /// references to names, strips a "(N)" prefix when a name follows, and
 /// returns nil for blank values so callers treat them as untagged.
-func normalizedGenre(_ raw: String?) -> String? {
+nonisolated func normalizedGenre(_ raw: String?) -> String? {
     var text = (raw ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
     if text.isEmpty { return nil }
     if text.hasPrefix("("), let close = text.firstIndex(of: ")") {
