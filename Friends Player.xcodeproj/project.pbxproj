@@ -14,6 +14,13 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		102B5C0E319C58B7E84DD470 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 21F4B4502FE176D200D79A59 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 16FC749809ABB4DAAF992E0D;
+			remoteInfo = FriendsPlayerMessagesExtension;
+		};
 		21AECCA42FEDFC710082ABFC /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 21F4B4502FE176D200D79A59 /* Project object */;
@@ -34,13 +41,6 @@
 			proxyType = 1;
 			remoteGlobalIDString = 21F4B4572FE176D200D79A59;
 			remoteInfo = "Friends Player";
-		};
-		102B5C0E319C58B7E84DD470 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 21F4B4502FE176D200D79A59 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 16FC749809ABB4DAAF992E0D;
-			remoteInfo = FriendsPlayerMessagesExtension;
 		};
 /* End PBXContainerItemProxy section */
 
@@ -221,6 +221,28 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		16FC749809ABB4DAAF992E0D /* FriendsPlayerMessagesExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6EA110E48409844644DB71CE /* Build configuration list for PBXNativeTarget "FriendsPlayerMessagesExtension" */;
+			buildPhases = (
+				9D458C8D405B1A3D215D7B8E /* Sources */,
+				3AED8AC42E7DF9B0C2791365 /* Frameworks */,
+				CE8470D6CCDF0CA395872C72 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				B6DB33587C92CE40FF4C605D /* FriendsPlayerMessages */,
+			);
+			name = FriendsPlayerMessagesExtension;
+			packageProductDependencies = (
+			);
+			productName = FriendsPlayerMessagesExtension;
+			productReference = 3EB4601CB50CF8A111F29D16 /* FriendsPlayerMessagesExtension.appex */;
+			productType = "com.apple.product-type.app-extension.messages";
+		};
 		21AECC912FEDFC6F0082ABFC /* FriendsPlayerWidgetExtension */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 21AECCA72FEDFC710082ABFC /* Build configuration list for PBXNativeTarget "FriendsPlayerWidgetExtension" */;
@@ -313,28 +335,6 @@
 			productName = "Friends PlayerUITests";
 			productReference = 21F4B4712FE176D300D79A59 /* Friends PlayerUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
-		};
-		16FC749809ABB4DAAF992E0D /* FriendsPlayerMessagesExtension */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = 6EA110E48409844644DB71CE /* Build configuration list for PBXNativeTarget "FriendsPlayerMessagesExtension" */;
-			buildPhases = (
-				9D458C8D405B1A3D215D7B8E /* Sources */,
-				3AED8AC42E7DF9B0C2791365 /* Frameworks */,
-				CE8470D6CCDF0CA395872C72 /* Resources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-			);
-			fileSystemSynchronizedGroups = (
-				B6DB33587C92CE40FF4C605D /* FriendsPlayerMessages */,
-			);
-			name = FriendsPlayerMessagesExtension;
-			packageProductDependencies = (
-			);
-			productName = FriendsPlayerMessagesExtension;
-			productReference = 3EB4601CB50CF8A111F29D16 /* FriendsPlayerMessagesExtension.appex */;
-			productType = "com.apple.product-type.app-extension.messages";
 		};
 /* End PBXNativeTarget section */
 
@@ -488,6 +488,34 @@
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
+		043CA731D2BC0D7535F06CAE /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "iMessage App Icon";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 7;
+				DEVELOPMENT_TEAM = J4KWXV82LA;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = FriendsPlayerMessages/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Friends Player";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 2.2.2;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.luxrecta.Friends-Player.MessagesExtension";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
 		21AECCA82FEDFC710082ABFC /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -495,7 +523,7 @@
 				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
 				CODE_SIGN_ENTITLEMENTS = FriendsPlayerWidgetExtension.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 5;
+				CURRENT_PROJECT_VERSION = 7;
 				DEVELOPMENT_TEAM = J4KWXV82LA;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = FriendsPlayerWidget/Info.plist;
@@ -506,7 +534,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 2.2.1;
+				MARKETING_VERSION = 2.2.2;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.luxrecta.Friends-Player.FriendsPlayerWidget";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
@@ -526,7 +554,7 @@
 				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
 				CODE_SIGN_ENTITLEMENTS = FriendsPlayerWidgetExtension.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 5;
+				CURRENT_PROJECT_VERSION = 7;
 				DEVELOPMENT_TEAM = J4KWXV82LA;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = FriendsPlayerWidget/Info.plist;
@@ -537,7 +565,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 2.2.1;
+				MARKETING_VERSION = 2.2.2;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.luxrecta.Friends-Player.FriendsPlayerWidget";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
@@ -678,7 +706,7 @@
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
 				CODE_SIGN_ENTITLEMENTS = "Friends Player/Friends Player.entitlements";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 5;
+				CURRENT_PROJECT_VERSION = 7;
 				DEVELOPMENT_TEAM = J4KWXV82LA;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -693,7 +721,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 2.2.1;
+				MARKETING_VERSION = 2.2.2;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.luxrecta.Friends-Player";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
@@ -715,7 +743,7 @@
 				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
 				CODE_SIGN_ENTITLEMENTS = "Friends Player/Friends Player.entitlements";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 5;
+				CURRENT_PROJECT_VERSION = 7;
 				DEVELOPMENT_TEAM = J4KWXV82LA;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -730,7 +758,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 2.2.1;
+				MARKETING_VERSION = 2.2.2;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.luxrecta.Friends-Player";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
@@ -827,40 +855,12 @@
 			};
 			name = Release;
 		};
-		043CA731D2BC0D7535F06CAE /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = "iMessage App Icon";
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 5;
-				DEVELOPMENT_TEAM = J4KWXV82LA;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = FriendsPlayerMessages/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "Friends Player";
-				INFOPLIST_KEY_NSHumanReadableCopyright = "";
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-					"@executable_path/../../Frameworks",
-				);
-				MARKETING_VERSION = 2.2.1;
-				PRODUCT_BUNDLE_IDENTIFIER = "com.luxrecta.Friends-Player.MessagesExtension";
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SKIP_INSTALL = YES;
-				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-			};
-			name = Debug;
-		};
 		567C2422526664CD345FB5AA /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = "iMessage App Icon";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 5;
+				CURRENT_PROJECT_VERSION = 7;
 				DEVELOPMENT_TEAM = J4KWXV82LA;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = FriendsPlayerMessages/Info.plist;
@@ -871,7 +871,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 2.2.1;
+				MARKETING_VERSION = 2.2.2;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.luxrecta.Friends-Player.MessagesExtension";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
